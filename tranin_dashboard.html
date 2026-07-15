@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Transfer-In Dashboard · GD</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#fafafa;--bg2:#fff;--bg3:#f2f2f0;--bg4:#e8e8e5;
+  --fg:#111;--fg2:#333;--fg3:#888;--fg4:#aaa;
+  --border:#e5e5e3;--border2:#d0d0cd;--card:#fff;
+  --green:#16a34a;--red:#dc2626;--blue:#2563eb;--amber:#d97706;
+  --brand:#FF6B00;--brand-soft:#FFF1E6;
+  --r:14px;--r2:10px;
+  --sans:'Prompt',sans-serif;
+  --ease:cubic-bezier(.22,.61,.36,1);
+}
+[data-t="dark"]{
+  --bg:#0c0c0c;--bg2:#161616;--bg3:#1c1c1a;--bg4:#262624;
+  --fg:#eee;--fg2:#bbb;--fg3:#777;--fg4:#555;
+  --border:#222;--border2:#333;--card:#161616;--brand-soft:#2a1a0d;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{font-family:var(--sans);background:var(--bg);color:var(--fg);font-weight:400;
+  font-size:14px;line-height:1.5;padding-bottom:40px}
+/* topbar */
+.top{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:12px;
+  padding:12px 16px;background:color-mix(in srgb,var(--bg2) 82%,transparent);
+  backdrop-filter:blur(12px);border-bottom:1px solid var(--border)}
+.brandmark{width:30px;height:30px;border-radius:8px;background:var(--brand);
+  display:grid;place-items:center;color:#fff;font-weight:700;font-size:15px;flex:none}
+.title{font-weight:600;font-size:16px}.title small{display:block;color:var(--fg3);font-weight:400;font-size:11px}
+.top .sp{flex:1}
+.ico{width:38px;height:38px;border-radius:50px;border:1px solid var(--border);background:var(--bg2);
+  color:var(--fg2);display:grid;place-items:center;cursor:pointer;font-size:16px;transition:.15s var(--ease)}
+.ico:active{transform:scale(.92)}
+input[type=date]{font-family:var(--sans);border:1.5px solid var(--border);border-radius:10px;
+  padding:8px 10px;background:var(--bg2);color:var(--fg);font-size:13px}
+/* layout */
+.wrap{max-width:1100px;margin:0 auto;padding:16px}
+/* summary cards */
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:16px}
+.c{background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:14px 16px}
+.c .k{color:var(--fg3);font-size:12px;font-weight:400;display:flex;align-items:center;gap:5px}
+.c .v{font-size:24px;font-weight:600;margin-top:4px}
+.c .v small{font-size:13px;color:var(--fg3);font-weight:400}
+.c.accent{background:var(--brand-soft);border-color:transparent}
+.c.accent .v{color:var(--brand)}
+.dot{width:8px;height:8px;border-radius:50%;display:inline-block}
+/* tabs */
+.tabs{display:flex;gap:6px;margin-bottom:14px;overflow-x:auto;scroll-snap-type:x mandatory}
+.tab{scroll-snap-align:start;white-space:nowrap;padding:8px 16px;border-radius:50px;
+  border:1px solid var(--border);background:var(--bg2);color:var(--fg2);cursor:pointer;
+  font-size:13px;font-weight:500;transition:.15s var(--ease)}
+.tab:active{transform:scale(.95)}
+.tab.on{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+/* shop grid */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px}
+.shop{background:var(--card);border:1px solid var(--border);border-radius:var(--r2);padding:12px 14px;
+  cursor:pointer;transition:.15s var(--ease)}
+.shop:active{transform:scale(.98)}
+.shop:hover{border-color:var(--border2)}
+.shop .h{display:flex;align-items:center;gap:7px;font-weight:600;font-size:14px}
+.shop .n{color:var(--fg3);font-size:11px;font-weight:400;margin-top:2px;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.shop .m{display:flex;gap:14px;margin-top:9px;font-size:12px}
+.shop .m b{font-size:16px;font-weight:600;display:block}
+.shop .m span{color:var(--fg3)}
+.badge{margin-left:auto;font-size:10px;padding:2px 8px;border-radius:50px;font-weight:500}
+.b-on{background:rgba(22,163,74,.12);color:var(--green)}
+.b-off{background:rgba(220,38,38,.12);color:var(--red)}
+.b-empty{background:var(--bg4);color:var(--fg3)}
+/* table */
+table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--border);
+  border-radius:var(--r);overflow:hidden}
+th,td{text-align:left;padding:11px 14px;font-size:13px;border-bottom:1px solid var(--border)}
+th{color:var(--fg3);font-weight:500;font-size:12px;background:var(--bg3);position:sticky;top:63px}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+tr:last-child td{border-bottom:none}
+tbody tr{cursor:pointer;transition:.1s}
+tbody tr:hover{background:var(--bg3)}
+.code{font-weight:500}
+.pick{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+.pick select{font-family:var(--sans);border:1.5px solid var(--border);border-radius:10px;
+  padding:9px 12px;background:var(--bg2);color:var(--fg);font-size:13px;min-width:200px}
+.muted{color:var(--fg3);text-align:center;padding:32px;font-size:13px}
+.foot{color:var(--fg4);font-size:11px;text-align:center;margin-top:20px}
+h3{font-size:14px;font-weight:600;margin:0 0 10px}
+.sec{margin-bottom:22px}
+/* toast */
+.toast{position:fixed;top:16px;left:50%;transform:translateX(-50%) translateY(-80px);
+  background:var(--fg);color:var(--bg);padding:9px 18px;border-radius:50px;font-size:13px;
+  z-index:50;transition:.25s var(--ease);opacity:0}
+.toast.show{transform:translateX(-50%) translateY(0);opacity:1}
+</style>
+</head>
+<body>
+<div class="top">
+  <div class="brandmark">GD</div>
+  <div class="title">Transfer-In<small>สรุปยอดรับโอนเข้าหน้าร้าน</small></div>
+  <div class="sp"></div>
+  <input type="date" id="date">
+  <button class="ico" id="refresh" title="รีเฟรช">↻</button>
+  <button class="ico" id="theme" title="สลับธีม">◐</button>
+</div>
+
+<div class="wrap">
+  <div class="cards" id="cards"></div>
+
+  <div class="tabs">
+    <button class="tab on" data-v="overview">ภาพรวม</button>
+    <button class="tab" data-v="shop">รายสาขา</button>
+    <button class="tab" data-v="item">รายสินค้า</button>
+  </div>
+
+  <!-- Overview: shop status grid -->
+  <div id="v-overview">
+    <div class="sec">
+      <h3>สถานะการดึงข้อมูล (แตะการ์ดเพื่อดูรายการ)</h3>
+      <div class="grid" id="shopGrid"></div>
+    </div>
+  </div>
+
+  <!-- By shop -->
+  <div id="v-shop" hidden>
+    <div class="pick">
+      <select id="shopSel"></select>
+    </div>
+    <div id="shopDetail"></div>
+  </div>
+
+  <!-- By item -->
+  <div id="v-item" hidden>
+    <div class="pick">
+      <select id="itemSel"></select>
+    </div>
+    <div id="itemDetail"></div>
+  </div>
+
+  <div class="foot" id="foot"></div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// ── config ─────────────────────────────────────────────────────────────
+const API = "https://repair.mobile1234.site";   // FastAPI bridge (เปลี่ยนเป็น localhost:8000 เวลาเทสต์)
+const KEY = "repair123";
+const HEAD = {headers:{"X-API-Key":KEY}};
+
+// ── demo data (ใช้พรีวิวเวลาไม่มี API — ลบได้เมื่อ endpoint พร้อม) ─────────
+const DEMO = {
+  date:"2026-07-15",
+  overview:{total_docs:3,total_lines:52,total_qty:1284,total_amt:4630.5,distinct_items:31,shops_with_data:3},
+  shop_total:5, shop_online:4, shop_offline:1,
+  shops:[
+    {branch_code:"0810",branch_name:"GD โรงพยาบาลบางละมุง",online:1,doc_cnt:1,line_cnt:20,total_qty:570,total_amt:2010.3,checked_at:"2026-07-15 15:36"},
+    {branch_code:"0811",branch_name:"GD แม็คโคร เทพารักษ์",online:1,doc_cnt:1,line_cnt:12,total_qty:214,total_amt:812.4,checked_at:"2026-07-15 15:36"},
+    {branch_code:"0812",branch_name:"GD โรงพยาบาลพระนั่งเกล้า",online:1,doc_cnt:1,line_cnt:20,total_qty:500,total_amt:1807.8,checked_at:"2026-07-15 15:36"},
+    {branch_code:"0813",branch_name:"GD หัวหิน มาร์เก็ต วิลเลจ",online:1,doc_cnt:0,line_cnt:0,total_qty:0,total_amt:0,checked_at:"2026-07-15 15:36"},
+    {branch_code:"0814",branch_name:"GD ทรู ดิจิตอล พาร์ค",online:0,doc_cnt:null,line_cnt:null,total_qty:null,total_amt:null,checked_at:"2026-07-15 15:36",err_msg:"TCP timed out"},
+  ]
+};
+const DEMO_ITEMS = {
+  "0810":[{item_code:"DGF11006",qty:70,amount:176.4,frm_branch:"K0005"},{item_code:"DGF11008",qty:35,amount:100.1,frm_branch:"K0005"},{item_code:"DGF12001",qty:45,amount:106.65,frm_branch:"K0005"}],
+};
+
+let useDemo=false, cache=null;
+const $=s=>document.querySelector(s), fmt=n=>n==null?"–":Number(n).toLocaleString("en-US",{maximumFractionDigits:2});
+function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),1800);}
+
+// ── theme ──────────────────────────────────────────────────────────────
+if(localStorage.getItem("tin_theme")==="dark")document.documentElement.dataset.t="dark";
+$("#theme").onclick=()=>{const d=document.documentElement;d.dataset.t=d.dataset.t==="dark"?"":"dark";
+  localStorage.setItem("tin_theme",d.dataset.t||"light");};
+
+// ── date ───────────────────────────────────────────────────────────────
+const today=new Date().toISOString().slice(0,10);
+$("#date").value=today;
+$("#date").onchange=load;
+$("#refresh").onclick=load;
+
+// ── fetch ──────────────────────────────────────────────────────────────
+async function api(path){
+  const r=await fetch(API+path,HEAD);
+  if(!r.ok)throw new Error(r.status);
+  return r.json();
+}
+async function load(){
+  const d=$("#date").value;
+  try{
+    cache=await api(`/api/tranin/summary?date=${d}`);
+    useDemo=false;
+  }catch(e){
+    cache=DEMO; useDemo=true;
+    toast("ใช้ข้อมูลตัวอย่าง (ยังต่อ API ไม่ได้)");
+  }
+  render();
+}
+
+// ── render ─────────────────────────────────────────────────────────────
+function render(){
+  const o=cache.overview||{};
+  $("#cards").innerHTML=`
+    <div class="c accent"><div class="k">🍩 รับเข้ารวม (ชิ้น)</div><div class="v">${fmt(o.total_qty)}</div></div>
+    <div class="c"><div class="k">มูลค่ารวม</div><div class="v">${fmt(o.total_amt)} <small>บาท</small></div></div>
+    <div class="c"><div class="k">เอกสาร / รายการ</div><div class="v">${fmt(o.total_docs)} <small>/ ${fmt(o.total_lines)}</small></div></div>
+    <div class="c"><div class="k">ชนิดสินค้า</div><div class="v">${fmt(o.distinct_items)}</div></div>
+    <div class="c"><div class="k"><span class="dot" style="background:var(--green)"></span> online</div>
+      <div class="v">${cache.shop_online}<small> / ${cache.shop_total}</small></div></div>
+    <div class="c"><div class="k"><span class="dot" style="background:var(--red)"></span> offline</div>
+      <div class="v" style="${cache.shop_offline?'color:var(--red)':''}">${cache.shop_offline}</div></div>`;
+
+  // shop grid
+  const g=cache.shops.map(s=>{
+    const st = !s.online ? ['b-off','offline'] : (s.line_cnt ? ['b-on','มีของ'] : ['b-empty','ว่าง']);
+    return `<div class="shop" data-b="${s.branch_code}" ${s.online?'':'style="opacity:.6"'}>
+      <div class="h">${s.branch_code}<span class="badge ${st[0]}">${st[1]}</span></div>
+      <div class="n">${s.branch_name||''}</div>
+      <div class="m"><div><b>${s.total_qty==null?'–':fmt(s.total_qty)}</b><span>ชิ้น</span></div>
+        <div><b>${s.doc_cnt==null?'–':s.doc_cnt}</b><span>เอกสาร</span></div></div>
+      ${s.err_msg?`<div class="n" style="color:var(--red);margin-top:6px">${s.err_msg}</div>`:''}
+    </div>`;}).join("");
+  $("#shopGrid").innerHTML=g;
+  document.querySelectorAll(".shop").forEach(el=>el.onclick=()=>{
+    switchTab("shop"); $("#shopSel").value=el.dataset.b; loadShop();});
+
+  // populate selectors
+  $("#shopSel").innerHTML=cache.shops.filter(s=>s.line_cnt).map(s=>
+    `<option value="${s.branch_code}">${s.branch_code} — ${s.branch_name||''}</option>`).join("")||`<option>ไม่มีสาขาที่มีของ</option>`;
+
+  $("#foot").textContent=`ข้อมูล ณ ${cache.shops[0]?.checked_at||''} · ${useDemo?'DEMO':'live'} · ${cache.date||''}`;
+}
+
+// ── tabs ───────────────────────────────────────────────────────────────
+function switchTab(v){
+  document.querySelectorAll(".tab").forEach(t=>t.classList.toggle("on",t.dataset.v===v));
+  ["overview","shop","item"].forEach(x=>$("#v-"+x).hidden=(x!==v));
+  if(v==="shop")loadShop();
+  if(v==="item")loadItemList();
+}
+document.querySelectorAll(".tab").forEach(t=>t.onclick=()=>switchTab(t.dataset.v));
+
+// ── by shop ────────────────────────────────────────────────────────────
+$("#shopSel").onchange=loadShop;
+async function loadShop(){
+  const b=$("#shopSel").value, d=$("#date").value;
+  let data;
+  try{ if(useDemo)throw 0; data=await api(`/api/tranin/by-shop?branch=${b}&date=${d}`);}
+  catch(e){ data={branch:b,items:DEMO_ITEMS[b]||[],total_qty:(DEMO_ITEMS[b]||[]).reduce((a,x)=>a+x.qty,0)};}
+  const rows=(data.items||[]).map(i=>`<tr><td class="code">${i.item_code}</td>
+    <td class="num">${fmt(i.qty)}</td><td class="num">${fmt(i.amount)}</td><td>${i.frm_branch||''}</td></tr>`).join("");
+  $("#shopDetail").innerHTML = rows ? `
+    <div class="sec"><h3>${b} · รับเข้า ${fmt(data.total_qty)} ชิ้น · ${data.items.length} รายการ</h3>
+    <table><thead><tr><th>สินค้า</th><th class="num">จำนวน</th><th class="num">มูลค่า</th><th>ครัวต้นทาง</th></tr></thead>
+    <tbody>${rows}</tbody></table></div>` : `<div class="muted">ไม่มีข้อมูลรับเข้า</div>`;
+}
+
+// ── by item ────────────────────────────────────────────────────────────
+async function loadItemList(){
+  // ดึงชนิดสินค้าจาก shop ทั้งหมด (รวมจาก summary ที่มี) — เรียก by-shop รวม หรือให้เลือกจาก demo
+  const d=$("#date").value;
+  let items=new Set();
+  if(useDemo){ Object.values(DEMO_ITEMS).flat().forEach(i=>items.add(i.item_code)); }
+  else{
+    // รวม item จากทุก shop ที่มีของ
+    for(const s of cache.shops.filter(x=>x.line_cnt)){
+      try{const r=await api(`/api/tranin/by-shop?branch=${s.branch_code}&date=${d}`);
+          r.items.forEach(i=>items.add(i.item_code));}catch(e){}
+    }
+  }
+  const arr=[...items].sort();
+  $("#itemSel").innerHTML=arr.map(i=>`<option value="${i}">${i}</option>`).join("")||`<option>ไม่มีสินค้า</option>`;
+  if(arr.length)loadItem();
+}
+$("#itemSel").onchange=loadItem;
+async function loadItem(){
+  const it=$("#itemSel").value, d=$("#date").value;
+  let data;
+  try{ if(useDemo)throw 0; data=await api(`/api/tranin/by-item?item=${it}&date=${d}`);}
+  catch(e){
+    const rows=Object.entries(DEMO_ITEMS).flatMap(([b,arr])=>arr.filter(x=>x.item_code===it).map(x=>({branch_code:b,qty:x.qty,amount:x.amount,frm_branch:x.frm_branch})));
+    data={item:it,shops:rows,total_qty:rows.reduce((a,x)=>a+x.qty,0)};
+  }
+  const rows=(data.shops||[]).map(s=>`<tr><td class="code">${s.branch_code}</td><td>${s.branch_name||''}</td>
+    <td class="num">${fmt(s.qty)}</td><td class="num">${fmt(s.amount)}</td></tr>`).join("");
+  $("#itemDetail").innerHTML = rows ? `
+    <div class="sec"><h3>${it} · รวม ${fmt(data.total_qty)} ชิ้น · ${data.shops.length} สาขา</h3>
+    <table><thead><tr><th>สาขา</th><th>ชื่อ</th><th class="num">จำนวน</th><th class="num">มูลค่า</th></tr></thead>
+    <tbody>${rows}</tbody></table></div>` : `<div class="muted">ไม่มีสาขารับสินค้านี้</div>`;
+}
+
+// ── init ───────────────────────────────────────────────────────────────
+load();
+</script>
+</body>
+</html>
